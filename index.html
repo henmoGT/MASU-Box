@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>马院汇 (MASU Box) - 校园生活与效率管理工具</title>
     <style>
-        /* 定义日夜模式的 CSS 变量 */
         :root {
             --bg-color: #f8f9fa;
             --card-bg: #ffffff;
@@ -16,7 +15,6 @@
             --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         }
 
-        /* 暗色模式变量 */
         html.dark {
             --bg-color: #121212;
             --card-bg: rgba(255, 255, 255, 0.04);
@@ -66,6 +64,7 @@
         .nav-links a {
             color: var(--text-sub);
             text-decoration: none;
+            cursor: pointer;
         }
         .nav-links a:hover {
             color: var(--accent-color);
@@ -183,11 +182,12 @@
             color: var(--text-sub);
             text-decoration: none;
             margin: 0 8px;
+            cursor: pointer;
         }
         footer a:hover {
             color: var(--accent-color);
         }
-        /* 模态框样式（用户协议） */
+        /* 模态框通用样式 */
         .modal {
             display: none;
             position: fixed;
@@ -226,6 +226,12 @@
             margin-bottom: 15px;
             font-size: 20px;
         }
+        .modal-content h3 {
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-size: 15px;
+            color: var(--accent-color);
+        }
         .modal-content p, .modal-content ul {
             font-size: 14px;
             color: var(--text-sub);
@@ -235,7 +241,6 @@
         .modal-content ul {
             padding-left: 20px;
         }
-        /* 响应式微调 */
         @media (max-width: 600px) {
             .hero h1 { font-size: 32px; }
             .hero p { font-size: 16px; }
@@ -251,8 +256,8 @@
         <div class="nav-links">
             <a href="#features">核心功能</a>
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank">源码仓库</a>
-            <a href="javascript:void(0);" onclick="openModal()">用户协议</a>
-            <a href="#contact">联系方式</a>
+            <a onclick="openModal('privacyModal')">隐私政策</a>
+            <a onclick="openModal('agreementModal')">用户协议</a>
         </div>
     </header>
 
@@ -261,14 +266,13 @@
         <h1>马院汇 <span>(MASU Box)</span></h1>
         <p>专为校园生活打造的轻量化服务聚合应用，致力于将各类高频、零散的校园服务深度整合，带来高效流畅的一站式体验。</p>
         
-        <!-- 双按钮：GitHub 源码与蓝奏云下载 -->
         <div class="btn-group">
             <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">蓝奏云高速下载</a>
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank" class="github-btn">GitHub 源码仓库</a>
         </div>
     </section>
 
-    <!-- 功能亮点展示 (对应最新详细 README) -->
+    <!-- 功能亮点展示 -->
     <section class="features" id="features">
         <div class="feature-card">
             <h3>🌐 校园网一键通</h3>
@@ -309,10 +313,11 @@
         <p><strong>特别鸣谢：</strong> 感谢 Gemini、ChatGPT 在开发过程中提供的协助与支持</p>
     </div>
 
-    <!-- 页脚 (包含版权、托管说明、联系方式等基础服务信息) -->
+    <!-- 页脚 -->
     <footer id="contact">
         <p>
-            <a href="javascript:void(0);" onclick="openModal()">用户协议与隐私声明</a> | 
+            <a onclick="openModal('privacyModal')">隐私政策</a> | 
+            <a onclick="openModal('agreementModal')">用户协议</a> | 
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank">项目反馈 / GitHub Issues</a>
         </p>
         <p>联系方式：可通过 GitHub 仓库主页提交 Issue 或通过开源社区与开发者 <strong>痕墨</strong> 取得联系。</p>
@@ -322,40 +327,57 @@
         </p>
     </footer>
 
-    <!-- 用户协议弹窗 -->
-    <div id="protocolModal" class="modal">
+    <!-- 隐私政策弹窗 -->
+    <div id="privacyModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h2>马院汇 (MASU Box) 用户协议及隐私政策</h2>
+            <span class="close-btn" onclick="closeModal('privacyModal')">&times;</span>
+            <h2>隐私政策</h2>
             <p><strong>最后更新日期：2026年9月</strong></p>
-            <p>欢迎使用“马院汇 (MASU Box)”（以下简称“本软件”）。本软件是由开发者**痕墨**独立开发并开源的校园生活与效率管理单机工具。请您在使用本软件前仔细阅读以下条款：</p>
+            <p>欢迎使用“马院汇 (MASU Box)”（以下简称“本软件”）。本软件由开发者<strong>痕墨</strong>独立开发。我们非常重视您的个人隐私与数据安全，请您仔细阅读以下内容：</p>
             
-            <p><strong>1. 数据安全与隐私保护</strong></p>
-            <p>本软件采用纯本地存储设计，您的所有日程、待办、备忘录等个人数据均仅保存在您自己的设备本地，开发者不会收集、上传或将您的任何个人隐私数据用于商业用途。</p>
+            <h3>1. 数据收集与存储</h3>
+            <p>本软件采用纯本地存储架构。您的所有个性化配置、日程、待办与本地数据均仅保存在您自己的设备本地沙盒中，开发者不会主动收集、上传或将您的任何个人隐私数据用于商业用途。</p>
 
-            <p><strong>2. 知识产权与开源许可</strong></p>
+            <h3>2. 权限与网络使用</h3>
+            <p>本软件仅申请必要的网络连接权限用于检查更新与校园网登录，以及本地存储权限，绝不包含任何恶意后台窃取行为。</p>
+
+            <h3>3. 第三方SDK声明</h3>
+            <p>本应用未集成任何第三方商业广告SDK或大数据追踪统计组件，确保您的使用体验安全、干净。</p>
+        </div>
+    </div>
+
+    <!-- 用户协议弹窗 -->
+    <div id="agreementModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('agreementModal')">&times;</span>
+            <h2>用户协议</h2>
+            <p><strong>最后更新日期：2026年9月</strong></p>
+            <p>欢迎使用“马院汇 (MASU Box)”（以下简称“本软件”）。请您在使用前认真阅读本协议：</p>
+            
+            <h3>1. 服务条款</h3>
+            <p>本软件是一款面向校园用户的免费、开源效率辅助工具。用户在遵守国家法律法规及校规的前提下可自由下载、安装与使用。</p>
+
+            <h3>2. 知识产权</h3>
             <ul>
                 <li>本软件遵循 <strong>Apache License 2.0</strong> 开源协议发布。</li>
-                <li>“马院汇”及“MASU Box”之名称、UI 设计及相关文案著作权归开发者**痕墨**所有。</li>
+                <li>“马院汇”及“MASU Box”之名称、UI 设计及相关文案著作权归开发者<strong>痕墨</strong>所有。</li>
             </ul>
 
-            <p><strong>3. 免责声明</strong></p>
-            <p>本软件作为单机效率辅助工具免费提供，开发者不就因使用本软件所产生的任何数据丢失、设备故障等情况承担连带责任。请用户在使用重要数据时注意自行备份。</p>
+            <h3>3. 免责声明</h3>
+            <p>本软件作为单机效率辅助工具免费提供，开发者不就因使用本软件所产生的任何数据丢失、设备故障或校园网连接异常等情况承担连带责任。请用户在使用重要数据时注意自行备份。</p>
         </div>
     </div>
 
     <script>
-        // 弹窗控制逻辑
-        function openModal() {
-            document.getElementById('protocolModal').style.display = 'block';
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
         }
-        function closeModal() {
-            document.getElementById('protocolModal').style.display = 'none';
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
         }
         window.onclick = function(event) {
-            var modal = document.getElementById('protocolModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
             }
         }
     </script>
