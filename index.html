@@ -6,161 +6,280 @@
     <title>马院汇 (MASU Box) - 校园生活与效率管理工具</title>
     <style>
         :root {
-            --bg-color: #f8f9fa;
+            --bg-color: #f4f6f9;
             --card-bg: #ffffff;
-            --text-main: #212529;
-            --text-sub: #6c757d;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --accent-color: #007aff;
-            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --elevated-bg: #edf1f7;
+            --text-main: #1a1f2c;
+            --text-sub: #5f6b7c;
+            --border-color: rgba(15, 23, 42, 0.08);
+            --accent-color: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.10);
+            --card-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
         }
 
         html.dark {
-            --bg-color: #121212;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --text-main: #ffffff;
-            --text-sub: #888888;
+            --bg-color: #0e1117;
+            --card-bg: #161b24;
+            --elevated-bg: #1f2633;
+            --text-main: #f3f6fc;
+            --text-sub: #94a3b8;
             --border-color: rgba(255, 255, 255, 0.08);
-            --accent-color: #007aff;
-            --card-shadow: none;
+            --accent-color: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.16);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
         }
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+            line-height: 1.65;
             overflow-x: hidden;
         }
         /* 顶部导航 */
         header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
+            padding: 16px 8%;
+            background: color-mix(in srgb, var(--bg-color) 86%, transparent);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
         }
         .logo {
             font-size: 20px;
-            font-weight: bold;
-            letter-spacing: 1px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .logo span {
             color: var(--accent-color);
         }
+        .version-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+        }
         .nav-links {
             display: flex;
-            gap: 20px;
+            align-items: center;
+            gap: 18px;
             font-size: 14px;
+            flex-wrap: wrap;
         }
         .nav-links a {
             color: var(--text-sub);
             text-decoration: none;
             cursor: pointer;
+            font-weight: 500;
         }
         .nav-links a:hover {
             color: var(--accent-color);
         }
+        .theme-btn {
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .theme-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
         /* 核心首屏区 */
         .hero {
             text-align: center;
-            padding: 80px 20px 50px 20px;
-            max-width: 800px;
+            padding: 76px 20px 44px 20px;
+            max-width: 840px;
             margin: 0 auto;
         }
-        .hero h1 {
-            font-size: 42px;
+        .hero-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: var(--accent-soft);
+            padding: 6px 14px;
+            border-radius: 999px;
             margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 18px;
             font-weight: 800;
+            letter-spacing: -0.5px;
         }
         .hero h1 span {
             color: var(--accent-color);
         }
         .hero p {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--text-sub);
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
         /* 按钮组样式 */
         .btn-group {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
         .download-btn {
             display: inline-block;
-            background-color: var(--accent-color);
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
             color: #ffffff;
-            padding: 14px 32px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 30px;
+            padding: 14px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 999px;
             text-decoration: none;
-            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
         .github-btn {
             display: inline-block;
-            background-color: transparent;
+            background-color: var(--card-bg);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 14px 32px;
-            font-size: 16px;
+            padding: 14px 28px;
+            font-size: 15px;
             font-weight: 600;
-            border-radius: 30px;
+            border-radius: 999px;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
         .download-btn:hover, .github-btn:hover {
-            opacity: 0.9;
             transform: translateY(-2px);
             border-color: var(--accent-color);
         }
+        .download-note {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 6px;
+        }
+        .download-note code {
+            background: var(--elevated-bg);
+            color: var(--accent-color);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* 更新日志卡片 */
+        .changelog-wrap {
+            max-width: 960px;
+            margin: 28px auto 20px auto;
+            padding: 0 20px;
+        }
+        .changelog-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px 30px;
+            box-shadow: var(--card-shadow);
+        }
+        .changelog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .changelog-head h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .changelog-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px 24px;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .changelog-list li {
+            position: relative;
+            padding-left: 16px;
+        }
+        .changelog-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: 900;
+        }
+
         /* 功能特性卡片区 */
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 56px auto 10px auto;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+        }
         .features {
             max-width: 1100px;
-            margin: 50px auto 80px auto;
+            margin: 0 auto 72px auto;
             padding: 0 20px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            gap: 22px;
         }
         .feature-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
+            border-radius: 18px;
+            padding: 28px;
             box-shadow: var(--card-shadow);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
         .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 122, 255, 0.5);
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.45);
         }
         .feature-card h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
+            font-size: 17px;
+            margin-bottom: 10px;
             color: var(--text-main);
         }
         .feature-card p {
             color: var(--text-sub);
             font-size: 14px;
         }
+
         /* 开源致谢板块 */
         .credits-section {
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-            padding: 20px;
+            max-width: 640px;
+            margin: 0 auto 28px auto;
+            padding: 22px 20px;
             text-align: center;
             font-size: 14px;
             color: var(--text-sub);
@@ -172,11 +291,11 @@
         /* 页脚 */
         footer {
             text-align: center;
-            padding: 30px 20px;
+            padding: 28px 20px 36px 20px;
             color: var(--text-sub);
             font-size: 13px;
             border-top: 1px solid var(--border-color);
-            line-height: 1.8;
+            line-height: 1.85;
         }
         footer a {
             color: var(--text-sub);
@@ -187,6 +306,7 @@
         footer a:hover {
             color: var(--accent-color);
         }
+
         /* 模态框通用样式 */
         .modal {
             display: none;
@@ -196,20 +316,20 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            backdrop-filter: blur(5px);
+            background-color: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
         }
         .modal-content {
             background-color: var(--card-bg);
             color: var(--text-main);
-            margin: 10% auto;
-            padding: 30px;
+            margin: 8% auto;
+            padding: 28px;
             border: 1px solid var(--border-color);
-            width: 80%;
+            width: 88%;
             max-width: 600px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-height: 70vh;
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+            max-height: 76vh;
             overflow-y: auto;
         }
         .close-btn {
@@ -223,11 +343,11 @@
             color: var(--accent-color);
         }
         .modal-content h2 {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-size: 20px;
         }
         .modal-content h3 {
-            margin-top: 15px;
+            margin-top: 14px;
             margin-bottom: 6px;
             font-size: 15px;
             color: var(--accent-color);
@@ -243,7 +363,7 @@
         }
         @media (max-width: 600px) {
             .hero h1 { font-size: 32px; }
-            .hero p { font-size: 16px; }
+            .hero p { font-size: 15px; }
             header { justify-content: center; }
         }
     </style>
@@ -252,57 +372,85 @@
 
     <!-- 顶栏 -->
     <header>
-        <div class="logo">马院汇 <span>(MASU Box)</span></div>
+        <div class="logo">
+            马院汇 <span>(MASU Box)</span>
+            <span class="version-pill">v1.1.0</span>
+        </div>
         <div class="nav-links">
+            <a href="#changelog">更新日志</a>
             <a href="#features">核心功能</a>
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank">源码仓库</a>
             <a onclick="openModal('privacyModal')">隐私政策</a>
             <a onclick="openModal('agreementModal')">用户协议</a>
+            <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 深色</button>
         </div>
     </header>
 
     <!-- 主介绍区 (首页) -->
     <section class="hero">
+        <div class="hero-badge">✨ v1.1.0 正式版发布 · 教务一键导课 &amp; 全新双风格动效</div>
         <h1>马院汇 <span>(MASU Box)</span></h1>
-        <p>专为校园生活打造的轻量化服务聚合应用，致力于将各类高频、零散的校园服务深度整合，带来高效流畅的一站式体验。</p>
-        
+        <p>专为马鞍山学院校园生活打造的轻量化服务聚合应用，深度整合课表日程、教务一键导课、校园网认证、校园地图与日常刚需服务，带来原生丝滑的一站式体验。</p>
+
         <div class="btn-group">
-            <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">蓝奏云高速下载</a>
-            <a href="https://github.com/henmoGT/MASU-Box" target="_blank" class="github-btn">GitHub 源码仓库</a>
+            <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">蓝奏云高速下载 (Android)</a>
+            <a href="https://github.com/henmoGT/MASU-Box/releases" target="_blank" class="github-btn">GitHub Releases</a>
+        </div>
+        <div class="download-note">蓝奏云提取密码：<code>1234</code> · 仅支持 Android 8.0+</div>
+    </section>
+
+    <!-- 最新版本更新日志 -->
+    <section class="changelog-wrap" id="changelog">
+        <div class="changelog-card">
+            <div class="changelog-head">
+                <h2>📢 v1.1.0 正式版核心升级</h2>
+                <span class="version-pill">2026-12 · 推荐更新</span>
+            </div>
+            <ul class="changelog-list">
+                <li><strong>课表日程合二为一</strong>：新增底部独立「课表日程」板块，集成系统级二维课程表与日程待办</li>
+                <li><strong>马院教务一键导课</strong>：内置浏览器直登，自动识别当前周与马院作息时间，并支持 CSV/JSON 导入导出</li>
+                <li><strong>全新课表设置</strong>：默认隐藏非本周课程，支持自由切换显示非本周、显示周末与自定义作息时间</li>
+                <li><strong>自由拖动排序</strong>：首页入口、日程与待办清单均支持长按 1.5 秒直接拖动排序，首页新增教务入口</li>
+                <li><strong>极简 / 经典双风格</strong>：还原浅色新拟态质感，新增经典徽章风格与 8 种交互动效，经典模式右上可快捷切深浅</li>
+                <li><strong>头像框选裁剪</strong>：个人中心上传自定义头像支持圆形框选、单指拖动与双指缩放裁剪</li>
+            </ul>
         </div>
     </section>
 
     <!-- 功能亮点展示 -->
-    <section class="features" id="features">
+    <h2 class="section-title" id="features">核心功能一览</h2>
+    <p class="section-sub">纯本地轻量化架构 · 零广告 · 开源透明</p>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>📅 二维课表与教务一键导课</h3>
+            <p><strong>本地直拉不存密码</strong>：登录统一身份认证后一键同步全学期课程、教室、教师与当前教学周，对齐马院作息，支持隐藏非本周课程与自定义时间。</p>
+        </div>
         <div class="feature-card">
             <h3>🌐 校园网一键通</h3>
-            <p><strong>内嵌网页与无感后台登录</strong>：告别繁琐的网页反复跳转与手动认证。支持高效后台登录机制，让校园网连接一步到位。</p>
+            <p><strong>内嵌网页与无感后台登录</strong>：告别繁琐的网页反复跳转与手动认证，支持高效后台登录机制，让校园网连接一步到位。</p>
         </div>
         <div class="feature-card">
             <h3>🗺️ 校园地图导航</h3>
-            <p><strong>多点多维度坐标映射</strong>：基于 Leaflet.js 深度定制的校园专属地图，完美适配真实地理坐标与画布像素，实现轻量丝滑导览。</p>
+            <p><strong>多点多维度坐标映射</strong>：基于 Leaflet.js 深度定制的校园专属地图，精准适配真实地理坐标与画布像素，实现轻量丝滑导览。</p>
         </div>
         <div class="feature-card">
-            <h3>🚀 聚合服务舱</h3>
-            <p><strong>高频场景直达</strong>：高效聚合校园卡服务、快捷扫码、共享单车一键开锁等日常刚需，真正做到即开即用、用完即走。</p>
+            <h3>🚀 首页聚合与长按排版</h3>
+            <p><strong>高频入口自由定义</strong>：整合教务系统、快递取件、校园地图、快捷扫码、校园应用与校园卡；长按 1.5 秒即可拖动定制专属顺序。</p>
         </div>
         <div class="feature-card">
-            <h3>📅 今日日程与待办</h3>
-            <p><strong>时间管理助手</strong>：内置日程与待办板块，帮助同学们高效规划每日安排、活动与个人琐事，告别遗忘与拖延。</p>
+            <h3>📦 快捷取件身份码</h3>
+            <p><strong>多平台一键出示</strong>：聚合菜鸟、淘宝、拼多多等主流快递取件码入口，免去反复切换 App 的烦恼，取件高效便捷。</p>
         </div>
         <div class="feature-card">
-            <h3>📦 快捷身份码</h3>
-            <p><strong>多平台一键出示</strong>：整合主流平台的快递取件身份码入口，免去多 App 切换的烦恼，取件高效便捷。</p>
-        </div>
-        <div class="feature-card">
-            <h3>🎨 现代 UI 与个性化</h3>
-            <p><strong>原生级视觉与隐私</strong>：基于 Jetpack Compose 构建，支持全局深色模式、设备 ID 极简账号体系及严密版本更新检查。</p>
+            <h3>🎨 双风格 UI 与 8 种动效</h3>
+            <p><strong>Jetpack Compose 原生质感</strong>：提供极简新拟态与经典双风格、深浅主题切换、头像圆形框选裁剪以及磁吸/液态导航等 8 种细腻动效。</p>
         </div>
     </section>
 
     <!-- 底部下载锚点区域 -->
-    <div style="text-align: center; padding: 10px 0 40px 0;">
-        <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">Android 安装包下载 (蓝奏云)</a>
+    <div style="text-align: center; padding: 0 20px 44px 20px;">
+        <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">立即下载马院汇 v1.1.0 (蓝奏云)</a>
     </div>
 
     <!-- 开发者与致谢 -->
@@ -316,8 +464,8 @@
     <!-- 页脚 -->
     <footer id="contact">
         <p>
-            <a onclick="openModal('privacyModal')">隐私政策</a> | 
-            <a onclick="openModal('agreementModal')">用户协议</a> | 
+            <a onclick="openModal('privacyModal')">隐私政策</a> |
+            <a onclick="openModal('agreementModal')">用户协议</a> |
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank">项目反馈 / GitHub Issues</a>
         </p>
         <p>联系方式：可通过 GitHub 仓库主页提交 Issue 或通过开源社区与开发者 <strong>痕墨</strong> 取得联系。</p>
@@ -332,17 +480,20 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('privacyModal')">&times;</span>
             <h2>隐私政策</h2>
-            <p><strong>最后更新日期：2026年9月</strong></p>
+            <p><strong>最后更新日期：2026年12月</strong></p>
             <p>欢迎使用“马院汇 (MASU Box)”（以下简称“本软件”）。本软件由开发者<strong>痕墨</strong>独立开发。我们非常重视您的个人隐私与数据安全，请您仔细阅读以下内容：</p>
-            
+
             <h3>1. 数据收集与存储</h3>
-            <p>本软件采用纯本地存储架构。您的所有个性化配置、日程、待办与本地数据均仅保存在您自己的设备本地沙盒中，开发者不会主动收集、上传或将您的任何个人隐私数据用于商业用途。</p>
+            <p>本软件采用纯本地存储架构。您的所有个性化配置、课表、日程、待办、头像与本地数据均仅保存在您自己的设备本地沙盒中，开发者不会主动收集、上传或将您的任何个人隐私数据用于商业用途。</p>
 
-            <h3>2. 权限与网络使用</h3>
-            <p>本软件仅申请必要的网络连接权限用于检查更新与校园网登录，以及本地存储权限，绝不包含任何恶意后台窃取行为。</p>
+            <h3>2. 教务导课与账号安全</h3>
+            <p>本软件的「教务系统一键导课」功能通过系统内置 WebView 直接访问马鞍山学院官方教务系统，所有课表解析均在设备本地完成，绝不记录、保存或上传您的教务账号与密码。</p>
 
-            <h3>3. 第三方SDK声明</h3>
-            <p>本应用未集成任何第三方商业广告SDK或大数据追踪统计组件，确保您的使用体验安全、干净。</p>
+            <h3>3. 权限与网络使用</h3>
+            <p>本软件仅申请必要的网络连接权限（用于检查更新、校园网认证与教务导课）及定位权限（用于校园地图与校园网功能），绝不包含任何恶意后台窃取行为。</p>
+
+            <h3>4. 第三方 SDK 声明</h3>
+            <p>本应用未集成任何第三方商业广告 SDK 或大数据追踪统计组件，确保您的使用体验安全、干净。</p>
         </div>
     </div>
 
@@ -351,9 +502,9 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('agreementModal')">&times;</span>
             <h2>用户协议</h2>
-            <p><strong>最后更新日期：2026年9月</strong></p>
+            <p><strong>最后更新日期：2026年12月</strong></p>
             <p>欢迎使用“马院汇 (MASU Box)”（以下简称“本软件”）。请您在使用前认真阅读本协议：</p>
-            
+
             <h3>1. 服务条款</h3>
             <p>本软件是一款面向校园用户的免费、开源效率辅助工具。用户在遵守国家法律法规及校规的前提下可自由下载、安装与使用。</p>
 
@@ -364,7 +515,7 @@
             </ul>
 
             <h3>3. 免责声明</h3>
-            <p>本软件作为单机效率辅助工具免费提供，开发者不就因使用本软件所产生的任何数据丢失、设备故障或校园网连接异常等情况承担连带责任。请用户在使用重要数据时注意自行备份。</p>
+            <p>本软件作为单机效率辅助工具免费提供，开发者不就因使用本软件所产生的任何数据丢失、设备故障或校园网/教务系统连接异常等情况承担连带责任。请用户在使用重要课表与日程数据时注意自行备份。</p>
         </div>
     </div>
 
@@ -379,7 +530,28 @@
             if (event.target.classList.contains('modal')) {
                 event.target.style.display = 'none';
             }
+        };
+
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            var btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = dark ? '☀️ 浅色' : '🌙 深色';
+            try { localStorage.setItem('masu_site_dark', dark ? '1' : '0'); } catch (e) {}
         }
+        function toggleTheme() {
+            applyTheme(!document.documentElement.classList.contains('dark'));
+        }
+        (function initTheme() {
+            var saved = null;
+            try { saved = localStorage.getItem('masu_site_dark'); } catch (e) {}
+            if (saved === '1') {
+                applyTheme(true);
+            } else if (saved === '0') {
+                applyTheme(false);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme(true);
+            }
+        })();
     </script>
 </body>
 </html>
