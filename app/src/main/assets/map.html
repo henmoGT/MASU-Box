@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Campus Map</title>
+    <!-- 引入 Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* 保持 100% 全屏，去掉四周黑边 */
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            background: #121212;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <!-- 引入 Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. 定义 2.5D 图片实际像素大小
+        const imageWidth = 2340;   
+        const imageHeight = 3060;  
+
+        // 2. 初始化地图，minZoom 设为 -5 保证一打开能看清全貌
+        const map = L.map('map', {
+            crs: L.CRS.Simple,
+            minZoom: -5,   
+            maxZoom: 4,
+            attributionControl: false,
+            doubleClickZoom: false 
+        });
+
+        // 3. 加载本地校园地图图片
+        const bounds = [[0, 0], [imageHeight, imageWidth]];
+        const imageOverlay = L.imageOverlay('campus_map.jpg', bounds).addTo(map);
+        
+        // 4. 让地图自动完美适配屏幕大小
+        map.fitBounds(bounds);
+
+        // 5. 完整的多点校准数据源（包含所有 43 个高精度采样/补测点）
+        const points = [
+            { name: "15,16宿舍门口",          lat: 31.56877814, lng: 118.52325568, x: 5598,  y: -35214 },
+            { name: "门口",                    lat: 31.56840515, lng: 118.52331417, x: 5778,  y: -33230 },
+            { name: "路口",                    lat: 31.56837871, lng: 118.52434472, x: 9363,  y: -32892 },
+            { name: "桥另一侧",                lat: 31.56843554, lng: 118.52472478, x: 11200, y: -33026 },
+            { name: "9,12门口",                lat: 31.56855286, lng: 118.52548587, x: 14055, y: -33501 },
+            { name: "体育馆一侧",              lat: 31.56852619, lng: 118.52581982, x: 15239, y: -33053 },
+            { name: "二食堂门口",              lat: 31.56873794, lng: 118.52667541, x: 18712, y: -34080 },
+            { name: "校史馆旁路口",            lat: 31.56791498, lng: 118.52724047, x: 20525, y: -30713 },
+            { name: "行建路与半山路口处",        lat: 31.56560520, lng: 118.52692025, x: 19326, y: -19541 },
+            { name: "逐梦广场c教学楼处",        lat: 31.56354157, lng: 118.52583115, x: 14883, y: -10886 },
+            { name: "A教学楼",                 lat: 31.56275946, lng: 118.52595950, x: 15365, y: -7675  },
+            { name: "A楼内",                   lat: 31.56274577, lng: 118.52583903, x: 14520, y: -7696  },
+            { name: "A楼附近禁停标志附近",      lat: 31.56247767, lng: 118.52588695, x: 15389, y: -6091  },
+            { name: "南入口附近的十字路口一侧",  lat: 31.56223969, lng: 118.52663370, x: 17880, y: -4711  },
+            { name: "图书馆与D教学楼附近的路口", lat: 31.56338625, lng: 118.52687272, x: 18681, y: -10255 },
+            { name: "3,4 宿舍路口附近",        lat: 31.56537302, lng: 118.52450147, x: 10043, y: -19465 },
+            { name: "1宿舍与篮球场附近路口",    lat: 31.56670332, lng: 118.52450338, x: 9831,  y: -25073 },
+            { name: "13与桥附近路口处",        lat: 31.56833529, lng: 118.52441401, x: 9611,  y: -32813 },
+            { name: "篮球场附近桥口",          lat: 31.56722231, lng: 118.52512735, x: 12742, y: -27582 },
+            { name: "15栋",                    lat: 31.56812312, lng: 118.52317628, x: 4432,  y: -32976 },
+            { name: "操场边缘",                lat: 31.56568028, lng: 118.52593434, x: 16205, y: -20742 },
+            { name: "操场与一宿舍附近路口处",    lat: 31.56673696, lng: 118.52548414, x: 13996, y: -25312 },
+            { name: "桥河周边补测点_1",        lat: 31.56734364, lng: 118.52529561, x: 13376, y: -27944 },
+            { name: "桥河周边补测点_2",        lat: 31.56832342, lng: 118.52478864, x: 11416, y: -32688 },
+            { name: "桥河周边补测点_3",        lat: 31.56762382, lng: 118.52495069, x: 11786, y: -29272 },
+            { name: "新增补测点_4",            lat: 31.56828877, lng: 118.52448100, x: 10396, y: -32652 },
+            { name: "新增补测点_5",            lat: 31.56883673, lng: 118.52296104, x: 3872,  y: -34968 },
+            { name: "新增补测点_6",            lat: 31.56423292, lng: 118.52590728, x: 15192, y: -14284 },
+            { name: "新增补测点_7",            lat: 31.56309036, lng: 118.52469801, x: 10616, y: -9560  },
+            { name: "新增补测点_8",            lat: 31.56612681, lng: 118.52571982, x: 15351, y: -23012 },
+            { name: "新增补测点_9",            lat: 31.56635579, lng: 118.52665196, x: 18320, y: -23368 },
+            { name: "新增补测点_10",           lat: 31.56877753, lng: 118.52544854, x: 14020, y: -35109 },
+            { name: "新增补测点_11",           lat: 31.56805867, lng: 118.52466504, x: 10989, y: -31080 },
+            { name: "新增补测点_12",           lat: 31.56834423, lng: 118.52291968, x: 4480,  y: -34208 },
+            { name: "新增补测点_13",           lat: 31.56805293, lng: 118.52443541, x: 9689,  y: -31199 },
+            { name: "新增补测点_14",           lat: 31.56760780, lng: 118.52445138, x: 9674,  y: -29171 },
+            { name: "新增补测点_15",           lat: 31.56719546, lng: 118.52446734, x: 9674,  y: -27308 },
+            { name: "新增补测点_16",           lat: 31.56689974, lng: 118.52447789, x: 9706,  y: -26048 },
+            { name: "新增补测点_17",           lat: 31.56647914, lng: 118.52450759, x: 9776,  y: -24148 },
+            { name: "新增补测点_18",           lat: 31.56583680, lng: 118.52453593, x: 9839,  y: -21467 },
+            { name: "新增补测点_19",           lat: 31.56539369, lng: 118.52455702, x: 9884,  y: -19492 },
+            { name: "新增补测点_20",           lat: 31.56473787, lng: 118.52466131, x: 9983,  y: -16109 },
+            { name: "新增补测点_21",           lat: 31.56412588, lng: 118.52463811, x: 10132, y: -13632 },
+            { name: "新增补测点_22",           lat: 31.56368326, lng: 118.52498793, x: 11063, y: -11477 },
+            { name: "新增校准点_23",           lat: 31.56245402, lng: 118.52832749, x: 23197, y: -5722  },
+            { name: "新增校准点_24",           lat: 31.56253800, lng: 118.52763189, x: 20930, y: -6524  },
+            { name: "新增校准点_25",           lat: 31.56198805, lng: 118.52562341, x: 14320, y: -4272  },
+            { name: "新增校准点_26",           lat: 31.56252057, lng: 118.52557930, x: 13536, y: -6720  },
+            { name: "新增校准点_27",           lat: 31.56275688, lng: 118.52506549, x: 11610, y: -7820  },
+            { name: "新增校准点_28",           lat: 31.56307399, lng: 118.52467569, x: 10323, y: -9569  },
+            { name: "新增校准点_29",           lat: 31.56339733, lng: 118.52464798, x: 10264, y: -10437 },
+            { name: "新增校准点_30",           lat: 31.56384589, lng: 118.52464836, x: 10198, y: -12519 },
+            { name: "新增校准点_31",           lat: 31.56444912, lng: 118.52464765, x: 10286, y: -15298 },
+            { name: "新增校准点_32",           lat: 31.56514855, lng: 118.52459119, x: 10108, y: -18568 },
+            { name: "新增校准点_33",           lat: 31.56616817, lng: 118.52455605, x: 9993,  y: -22915 },
+            { name: "新增校准点_34",           lat: 31.56920127, lng: 118.52323056, x: 5440,  y: -36772 },
+            { name: "新增校准点_35",           lat: 31.56876584, lng: 118.52424485, x: 9392,  y: -34776 },
+            { name: "新增校准点_36",           lat: 31.56915097, lng: 118.52407699, x: 9048,  y: -36472 },
+            { name: "新增校准点_37",           lat: 31.56934518, lng: 118.52400533, x: 8930,  y: -37152 },
+            { name: "新增校准点_38",           lat: 31.56955182, lng: 118.52392144, x: 8736,  y: -38012 },
+            { name: "新增校准点_39",           lat: 31.56943552, lng: 118.52208604, x: 1903,  y: -37931 },
+            { name: "新增校准点_40",           lat: 31.56907429, lng: 118.52211091, x: 2013,  y: -36384 },
+            { name: "新增校准点_41",           lat: 31.56865840, lng: 118.52215471, x: 2232,  y: -34723 },
+            { name: "新增校准点_42",           lat: 31.56838204, lng: 118.52244741, x: 2818,  y: -33065 },
+            { name: "新增校准点_43",           lat: 31.56839224, lng: 118.52297091, x: 4709,  y: -33022 },
+            { name: "3号实验楼",               lat: 31.56405387, lng: 118.52914441, x: 26640,  y: -12128 },
+            { name: "4号实验楼",               lat: 31.56433153, lng: 118.52944297, x: 26640,  y: -14256 },
+            { name: "46",                     lat: 31.56762685, lng: 118.53092226, x: 32827,  y: -29005 }
+            
+        ];
+
+        // 6. 全局最小二乘法线性拟合（完美契合道路的横平竖直，绝不扭曲）
+        function computeLinearParameters() {
+            let sumLng = 0, sumLat = 0, sumPX = 0, sumPY = 0;
+            const n = points.length;
+
+            points.forEach(p => {
+                sumLng += p.lng;
+                sumLat += p.lat;
+                sumPX += p.x;
+                sumPY += p.y;
+            });
+
+            let meanLng = sumLng / n;
+            let meanLat = sumLat / n;
+            let meanX = sumPX / n;
+            let meanY = sumPY / n;
+
+            let numX = 0, denX = 0, numY = 0, denY = 0;
+            points.forEach(p => {
+                numX += (p.lng - meanLng) * (p.x - meanX);
+                denX += Math.pow(p.lng - meanLng, 2);
+                numY += (p.lat - meanLat) * (p.y - meanY);
+                denY += Math.pow(p.lat - meanLat, 2);
+            });
+
+            const scaleLngToX = numX / (denX || 1);
+            const scaleLatToY = numY / (denY || 1);
+            const offsetX = meanX - scaleLngToX * meanLng;
+            const offsetY = meanY - scaleLatToY * meanLat;
+
+            return { scaleLngToX, scaleLatToY, offsetX, offsetY };
+        }
+
+        const params = computeLinearParameters();
+
+        // 7. 纯线性转换函数：让马路保持笔直的网格状
+        function gpsToPixel(lat, lng) {
+            const x = params.scaleLngToX * lng + params.offsetX;
+            const y = params.scaleLatToY * lat + params.offsetY;
+            return { x: x, y: y };
+        }
+
+        let userMarker = null;
+
+        // 8. 接收 Android 传过来的实时定位
+        function updateLocation(lat, lng) {
+            const pixel = gpsToPixel(lat, lng);
+            const latLng = map.unproject([pixel.x, pixel.y], map.getMaxZoom());
+
+            if (!userMarker) {
+                userMarker = L.marker(latLng).addTo(map).bindPopup("您的实时位置");
+            } else {
+                userMarker.setLatLng(latLng);
+            }
+        }
+
+        // 9. 点击调试
+        let clickPopup = L.popup();
+        map.on('click', function(e) {
+            const rawPixel = map.project(e.latlng, map.getMaxZoom());
+            const px = Math.round(rawPixel.x);
+            const py = Math.round(rawPixel.y);
+            
+            clickPopup
+                .setLatLng(e.latlng)
+                .setContent(`<b>像素坐标:</b><br>X: ${px}<br>Y: ${py}`)
+                .openOn(map);
+        });
+    </script>
+</body>
+</html>

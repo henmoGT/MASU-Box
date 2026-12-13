@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ================= 权限声明模块 ================= -->
+    <!-- 基础网络与Wi-Fi状态权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <!-- 相册权限（上传头像） -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- 定位权限（用于校园网、地图等功能） -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    
+    <!-- 近场Wi-Fi设备权限（适配 Android 13+） -->
+    <uses-permission 
+        android:name="android.permission.NEARBY_WIFI_DEVICES" 
+        android:usesPermissionFlags="neverForLocation" />
+
+    <!-- ================= 外部应用可见性配置 (Android 11+ 包可见性适配) ================= -->
+    <queries>
+        <!-- 校园教育类应用真实包名声明 -->
+        <package android:name="com.chaoxing.mobile" />           <!-- 学习通 -->
+        <package android:name="com.wisedu.cpdaily" />           <!-- 今日校园 -->
+        <package android:name="com.lptiyu.tanke" />             <!-- 步道乐跑 -->
+        <package android:name="com.jingcai.apps.qualitydev" />   <!-- 到梦空间 -->
+        <package android:name="com.zzw.october" />              <!-- 志愿汇 -->
+        <package android:name="cn.unipus.itest.student" />       <!-- iTEST爱考试 -->
+        <package android:name="cn.com.chsi.chsiapp" />           <!-- 学信网 -->
+        <package android:name="cn.unipus.cloud" />              <!-- U校园AI版 -->
+        <package android:name="com.fifedu.tsdx" />               <!-- FiF口语 -->
+
+        <!-- 常用社交与支付应用 -->
+        <package android:name="com.tencent.mm" />                <!-- 微信 -->
+        <package android:name="com.eg.android.AlipayGphone" />    <!-- 支付宝 -->
+
+        <!-- 快递取件相关应用 -->
+        <package android:name="com.cainiao.wireless" />           <!-- 菜鸟 -->
+        <package android:name="com.taobao.taobao" />              <!-- 淘宝 -->
+        <package android:name="com.xunmeng.pinduoduo" />         <!-- 拼多多 -->
+        
+        <!-- 娱乐与媒体应用 -->
+        <package android:name="com.ss.android.ugc.aweme" />       <!-- 抖音正式版 -->
+        <package android:name="com.ss.android.ugc.aweme.lite" />    <!-- 抖音极速版 -->
+     
+        <!-- 外部唤醒 Intent Scheme 配置 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="cainiao" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tbopen" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="pinduoduo" />
+        </intent>
+
+        <!-- ➕ 适配微信 SDK 拉起小程序所需的 Intent 声明 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="wx825eebb35087d0e2" />
+        </intent>
+    </queries>
+
+    <!-- ================= 应用主体配置 ================= -->
+    <application
+        android:name=".CrashApp"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <!-- 屏幕适配及全面屏元数据配置 -->
+        <meta-data android:name="android.max_aspect" android:value="2.4" />
+        <meta-data android:name="android.vendor.full_screen" android:value="true" />
+        <meta-data android:name="android.notch.config" android:value="portrait" />
+
+        <!-- 主页 Activity (应用启动入口) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 校园卡页面 -->
+        <activity
+            android:name=".CardActivity"
+            android:exported="false" />
+
+        <!-- 校园网认证页面 -->
+        <activity
+            android:name=".CampusNetworkActivity"
+            android:exported="false" />
+
+        <!-- 课程查询页面 -->
+        <activity
+            android:name=".CourseActivity"
+            android:exported="false" />
+
+        <!-- 校园常用应用聚合页 -->
+        <activity
+            android:name=".CampusAppsActivity"
+            android:exported="false" />
+
+        <!-- 快递取件页面 -->
+        <activity
+            android:name=".ExpressPickupActivity"
+            android:exported="false" />
+
+        <!-- 校园地图页面 -->
+        <activity
+            android:name=".MapActivity"
+            android:exported="false" />
+
+        <!-- 关于我们页面 -->
+        <activity 
+            android:name=".AboutActivity" 
+            android:exported="false" />
+            
+        <!-- 个人中心页面 -->
+        <activity 
+            android:name=".AccountActivity" 
+            android:exported="false" />
+            
+        <!-- 问题反馈页面 -->
+        <activity
+            android:name=".FaqActivity"
+            android:exported="false" />
+
+        <!-- 全局异常崩溃捕获页面（独立进程） -->
+        <activity
+            android:name=".CrashActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:theme="@android:style/Theme.Material.Light" />
+
+        <!-- ➕ 必须配置的微信 SDK 回调 Activity（包名路径必须为 .wxapi.WXEntryActivity） -->
+        <activity
+            android:name=".wxapi.WXEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.masu.campus"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+    </application>
+
+</manifest>
