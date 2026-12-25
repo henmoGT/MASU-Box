@@ -1293,7 +1293,7 @@ fun ScheduleScreen(
                                         .onGloballyPositioned { scheduleHeights[schedule.id] = it.size.height }
                                         .longHoldDraggable(
                                             key = schedule.id,
-                                            holdDurationMs = 1500L,
+                                            holdDurationMs = 800L,
                                             onDragStart = {
                                                 draggingScheduleId = schedule.id
                                                 scheduleDragOffsetY = 0f
@@ -1537,7 +1537,7 @@ fun ScheduleScreen(
                                     .onGloballyPositioned { todoHeights[todo.id] = it.size.height }
                                     .longHoldDraggable(
                                         key = todo.id,
-                                        holdDurationMs = 1500L,
+                                        holdDurationMs = 800L,
                                         onDragStart = {
                                             draggingTodoId = todo.id
                                             todoDragOffsetY = 0f

@@ -106,19 +106,19 @@ fun ExpressPickupScreen(
             ActionCard(
                 icon = Icons.Default.QrCode2,
                 title = "淘宝身份码",
-                subtitle = "打开淘宝身份码",
+                subtitle = "直达校园驿站，点底部第 3 项「身份码」",
                 accentColor = Color(0xFFFF9800),
                 darkContainerColor = Color(0xFF2B2118),
                 darkTextColor = Color(0xFFFFB74D),
                 isDarkTheme = isDarkTheme,
                 uiStyle = uiStyle
             ) {
-                val tbUri = "taobao://m.taobao.com/tbopen/index.html?h5Url=" +
-                    Uri.encode("https://market.m.taobao.com/app/cn-yz/multi-activity/authCode.html")
+                val tbSchoolUrl = "https://pages-fast.m.taobao.com/wow/z/uniapp/1100333/last-mile-fe/m-end-school-tab/home"
+                val tbUri = "taobao://m.taobao.com/tbopen/index.html?h5Url=" + Uri.encode(tbSchoolUrl)
                 openWithUris(
                     context = context,
                     uris = arrayOf(tbUri),
-                    webUri = "https://market.m.taobao.com/app/cn-yz/multi-activity/authCode.html",
+                    webUri = tbSchoolUrl,
                     packageName = "com.taobao.taobao",
                     appName = "淘宝"
                 )

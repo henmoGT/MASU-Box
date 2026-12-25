@@ -93,12 +93,12 @@ import kotlin.math.roundToInt
 private const val KEY_HOME_SHORTCUT_ORDER = "home_shortcut_order"
 
 private val DEFAULT_HOME_SHORTCUTS = listOf(
+    ShortcutItemModel("campus_card", "校园卡", "卡充值 / 查余额"),
+    ShortcutItemModel("unified_scan", "快捷扫码", "微信 / 支付宝扫一扫"),
+    ShortcutItemModel("campus_network", "校园网", "MASU 一键认证登录"),
+    ShortcutItemModel("campus_apps", "校园应用", "学习通 / 今日校园等"),
     ShortcutItemModel("express_pickup", "快递取件", "菜鸟 / 淘宝 / 拼多多\n身份码、取件码"),
     ShortcutItemModel("campus_map", "校园地图", "实时定位导航"),
-    ShortcutItemModel("campus_network", "校园网", "MASU 一键认证登录"),
-    ShortcutItemModel("unified_scan", "快捷扫码", "微信 / 支付宝扫一扫"),
-    ShortcutItemModel("campus_apps", "校园应用", "学习通 / 今日校园等"),
-    ShortcutItemModel("campus_card", "校园卡", "卡充值 / 查余额"),
     ShortcutItemModel("course_schedule", "课表日程", "周课表与随手待办"),
     ShortcutItemModel("bike", "小嘚出行", "共享单车快捷开锁")
 )
@@ -579,7 +579,8 @@ fun ForceUpdateChecker(currentVersionCode: Int, isDarkTheme: Boolean) {
         if (info.latestVersionCode > currentVersionCode) {
             updateDescription = info.desc
             updateDownloadUrl = info.downloadUrl
-            serverIsForce = info.isForce
+            // 低于最低兼容版本号时强更，否则按 isForce 决定
+            serverIsForce = info.isForce || (currentVersionCode < info.minSupportedVersionCode)
             showForceUpdateDialog = true
         }
     }
@@ -619,17 +620,19 @@ fun AppAnnouncementDialog(
     onFaqClick: (() -> Unit)? = null
 ) {
     val palette = AppPalette.of(isDarkTheme)
-    val defaultDesc = "【v1.1.0 正式版更新内容】\n" +
+    val defaultDesc = "【v1.1.1 更新内容】\n" +
         "• 新增底部「课表日程」独立板块：二维课程表与日程待办合二为一\n" +
         "• 新增马院教务系统一键导课（内置浏览器直登、自动识别当前周与马院标准作息），并支持 CSV/JSON 导入导出\n" +
         "• 新增课表设置：默认隐藏非本周课程，可自由切换显示非本周、显示周末、当前周次与自定义作息时间\n" +
-        "• 首页新增「教务系统」快捷入口并优化常用排序；首页入口、日程与待办均支持长按 1.5 秒直接拖动排序\n" +
+        "• 校园卡板块新增「一键打开易校园」，原微信校付宝链接保留为备用\n" +
+        "• 修复淘宝身份码偶尔提示「请使用专属验证码」的问题（直达校园驿站页）\n" +
+        "• 首页新增「教务系统」快捷入口；首页入口、日程与待办均支持长按 0.8 秒直接拖动排序\n" +
         "• 全新双风格主题（「极简」浅色新拟态 /「经典」图标徽章 + 右上深浅切换），融入磁吸、液态指示器等 8 种交互动效\n" +
         "• 个人中心上传头像支持圆形框选与双指缩放裁剪\n" +
-        "• 修复多项内存与渲染细节问题，大幅提升整体流畅度\n\n" +
+        "• 新增按最低兼容版本控制更新机制，修复多项内存与渲染细节问题\n\n" +
         "【其它注意事项】\n" +
         "1. 请确保授予应用必要的网络及定位权限。\n" +
-        "2. 出于安全考虑，校园卡功能请在微信内访问链接；教务导课仅在本地完成，不保存密码。\n" +
+        "2. 推荐使用「易校园」使用校园卡服务；教务导课仅在本地完成，不保存密码。\n" +
         "3. 由于未获取相关权限，小嘚出行目前仍不支持一键直达小程序。\n" +
         "4. 如遇使用问题可前往个人中心查看常见问题。"
 
@@ -936,7 +939,7 @@ fun HomeScreen(
                                         .offset { IntOffset(baseX.roundToInt(), baseY.roundToInt()) }
                                         .longHoldDraggable(
                                             key = item.id,
-                                            holdDurationMs = 1500L,
+                                            holdDurationMs = 800L,
                                             immediateMode = isEditOrderMode,
                                             onDragStart = {
                                                 draggingId = item.id

@@ -164,7 +164,7 @@ fun Modifier.magneticPress(
  */
 fun Modifier.longHoldDraggable(
     key: Any,
-    holdDurationMs: Long = 1500L,
+    holdDurationMs: Long = 800L,
     immediateMode: Boolean = false,
     onDragStart: () -> Unit,
     onDrag: (dx: Float, dy: Float) -> Unit,

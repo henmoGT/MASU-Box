@@ -401,6 +401,7 @@ data class RemoteVersionInfo(
     val latestVersionCode: Int,
     val latestVersionName: String,
     val isForce: Boolean,
+    val minSupportedVersionCode: Int = 0,
     val desc: String,
     val downloadUrl: String,
     val githubReleaseUrl: String
@@ -430,6 +431,7 @@ suspend fun fetchRemoteVersionInfo(): RemoteVersionInfo? = withContext(Dispatche
                 latestVersionCode = jsonObj.optInt("latestVersionCode", 1),
                 latestVersionName = jsonObj.optString("latestVersionName", "1.0.0"),
                 isForce = jsonObj.optBoolean("isForce", false),
+                minSupportedVersionCode = jsonObj.optInt("minSupportedVersionCode", 0),
                 desc = jsonObj.optString("desc", ""),
                 downloadUrl = directUrl,
                 githubReleaseUrl = githubRelease

@@ -22,6 +22,7 @@
     <!-- ================= 外部应用可见性配置 (Android 11+ 包可见性适配) ================= -->
     <queries>
         <!-- 校园教育类应用真实包名声明 -->
+        <package android:name="cn.com.yunma.school.app" />       <!-- 易校园 -->
         <package android:name="com.chaoxing.mobile" />           <!-- 学习通 -->
         <package android:name="com.wisedu.cpdaily" />           <!-- 今日校园 -->
         <package android:name="com.lptiyu.tanke" />             <!-- 步道乐跑 -->

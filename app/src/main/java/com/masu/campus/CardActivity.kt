@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.LockReset
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,7 +53,7 @@ class CardActivity : ComponentActivity() {
                     topBar = {
                         MasuTopBar(
                             title = "校园一卡通",
-                            subtitle = "马鞍山学院官方校付宝聚合入口",
+                            subtitle = "优先直达易校园 · 保留微信校付宝备用",
                             isDarkTheme = isDarkTheme,
                             onBackClick = { finish() }
                         )
@@ -72,7 +74,7 @@ class CardActivity : ComponentActivity() {
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "点击下方服务会自动复制官方授权链接并唤起微信，进入微信后粘贴链接即可打开使用（资产安全校验需在微信内完成）。",
+                                text = "推荐使用「易校园」App 直接刷付款码、充值、查余额与缴电费网费；若未安装易校园，也可使用下方微信校付宝备用链接。",
                                 fontSize = 13.sp,
                                 lineHeight = 19.sp,
                                 color = palette.secondaryText,
@@ -81,9 +83,20 @@ class CardActivity : ComponentActivity() {
                         }
 
                         CardItem(
+                            icon = Icons.Default.QrCodeScanner,
+                            title = "一键打开易校园（推荐）",
+                            desc = "付款码、卡充值、余额明细、挂失与缴电费网费一站直达",
+                            accentColor = palette.accentBlue,
+                            isDarkTheme = isDarkTheme,
+                            uiStyle = uiStyle
+                        ) {
+                            openYiXiaoYuan()
+                        }
+
+                        CardItem(
                             icon = Icons.Default.CreditCard,
-                            title = "一卡通主页 / 在线充值",
-                            desc = "自动复制通用授权链接并尝试唤起微信访问",
+                            title = "一卡通主页 / 在线充值（微信备用）",
+                            desc = "自动复制官方校付宝链接并唤起微信粘贴打开",
                             accentColor = palette.accentGreen,
                             isDarkTheme = isDarkTheme,
                             uiStyle = uiStyle
@@ -115,6 +128,25 @@ class CardActivity : ComponentActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private fun openYiXiaoYuan() {
+        val pkg = "cn.com.yunma.school.app"
+        try {
+            val launchIntent = packageManager.getLaunchIntentForPackage(pkg)
+            if (launchIntent != null) {
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(launchIntent)
+            } else {
+                Toast.makeText(this, "未检测到易校园 App，正在打开官网下载页", Toast.LENGTH_SHORT).show()
+                val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.xiaofubao.com/")).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(webIntent)
+            }
+        } catch (e: Exception) {
+            Toast.makeText(this, "无法打开易校园：${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
