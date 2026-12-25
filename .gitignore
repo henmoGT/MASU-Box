@@ -1,0 +1,22 @@
+# Android / Gradle build outputs
+*.iml
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & secrets (NEVER commit!)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+
+# Release artifacts (upload to GitHub Releases instead)
+*.apk
+*.aab
