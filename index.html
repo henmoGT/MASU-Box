@@ -3,30 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>马院汇 (MASU Box) - 校园生活与效率管理工具</title>
+    <title>马院汇 (MASU Box) - 马鞍山学院校园生活与效率助手</title>
     <style>
         :root {
-            --bg-color: #f4f6f9;
+            --bg-color: #eef2f8;
             --card-bg: #ffffff;
-            --elevated-bg: #edf1f7;
-            --text-main: #1a1f2c;
-            --text-sub: #5f6b7c;
+            --elevated-bg: #e6ecf5;
+            --text-main: #182030;
+            --text-sub: #5c687c;
             --border-color: rgba(15, 23, 42, 0.08);
             --accent-color: #2563eb;
-            --accent-soft: rgba(37, 99, 235, 0.10);
-            --card-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+            --accent-soft: rgba(37, 99, 235, 0.11);
+            --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            --neu-bg: #eef2f8;
+            --neu-light: #ffffff;
+            --neu-dark: rgba(163, 177, 198, 0.45);
+            --phone-bg: #f1f4f9;
+            --phone-card: #ffffff;
+            --phone-topbar: #ffffff;
         }
 
         html.dark {
-            --bg-color: #0e1117;
-            --card-bg: #161b24;
-            --elevated-bg: #1f2633;
+            --bg-color: #0d1118;
+            --card-bg: #151b26;
+            --elevated-bg: #1e2636;
             --text-main: #f3f6fc;
             --text-sub: #94a3b8;
             --border-color: rgba(255, 255, 255, 0.08);
             --accent-color: #3b82f6;
-            --accent-soft: rgba(59, 130, 246, 0.16);
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --accent-soft: rgba(59, 130, 246, 0.18);
+            --card-shadow: 0 12px 34px rgba(0, 0, 0, 0.40);
+            --neu-bg: #12151a;
+            --neu-light: rgba(255, 255, 255, 0.035);
+            --neu-dark: rgba(0, 0, 0, 0.65);
+            --phone-bg: #111317;
+            --phone-card: #191c22;
+            --phone-topbar: #16191f;
         }
 
         * {
@@ -42,6 +54,7 @@
             line-height: 1.65;
             overflow-x: hidden;
         }
+
         /* 顶部导航 */
         header {
             position: sticky;
@@ -50,9 +63,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 8%;
+            padding: 14px 8%;
             background: color-mix(in srgb, var(--bg-color) 86%, transparent);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
             gap: 12px;
@@ -60,18 +73,16 @@
         .logo {
             font-size: 20px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .logo span {
-            color: var(--accent-color);
-        }
+        .logo span { color: var(--accent-color); }
         .version-pill {
             font-size: 11px;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 2px 9px;
             border-radius: 999px;
             background: var(--accent-soft);
             color: var(--accent-color);
@@ -89,15 +100,13 @@
             cursor: pointer;
             font-weight: 500;
         }
-        .nav-links a:hover {
-            color: var(--accent-color);
-        }
+        .nav-links a:hover { color: var(--accent-color); }
         .theme-btn {
             border: 1px solid var(--border-color);
             background: var(--card-bg);
             color: var(--text-main);
             border-radius: 999px;
-            padding: 6px 12px;
+            padding: 6px 13px;
             font-size: 13px;
             cursor: pointer;
             font-weight: 600;
@@ -107,11 +116,11 @@
             color: var(--accent-color);
         }
 
-        /* 核心首屏区 */
+        /* 首屏 Hero */
         .hero {
             text-align: center;
-            padding: 76px 20px 44px 20px;
-            max-width: 840px;
+            padding: 60px 20px 28px 20px;
+            max-width: 860px;
             margin: 0 auto;
         }
         .hero-badge {
@@ -120,31 +129,28 @@
             font-weight: 600;
             color: var(--accent-color);
             background: var(--accent-soft);
-            padding: 6px 14px;
+            padding: 6px 15px;
             border-radius: 999px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .hero h1 {
             font-size: 44px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
-        .hero h1 span {
-            color: var(--accent-color);
-        }
+        .hero h1 span { color: var(--accent-color); }
         .hero p {
             font-size: 17px;
             color: var(--text-sub);
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
-        /* 按钮组样式 */
         .btn-group {
             display: flex;
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .download-btn {
             display: inline-block;
@@ -187,17 +193,536 @@
             font-weight: 700;
         }
 
+        /* ==================== 6 屏真机重绘展示画廊 ==================== */
+        .showcase-section {
+            max-width: 1140px;
+            margin: 28px auto 24px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 800;
+            margin: 48px auto 8px auto;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 28px;
+        }
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(265px, 1fr));
+            gap: 28px 24px;
+            align-items: start;
+        }
+        .phone-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .phone-caption { text-align: center; }
+        .phone-caption strong {
+            display: block;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+        .phone-caption span {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .phone-frame {
+            width: 100%;
+            max-width: 292px;
+            border-radius: 34px;
+            padding: 9px;
+            background: linear-gradient(145deg, #273043, #111622);
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .phone-screen {
+            background: var(--phone-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            color: var(--text-main);
+        }
+        .phone-notch {
+            width: 72px;
+            height: 15px;
+            background: #080a0f;
+            border-radius: 999px;
+            margin: 7px auto 2px auto;
+            flex-shrink: 0;
+        }
+        .mock-body {
+            padding: 6px 12px 10px 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+        }
+        .mock-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 12px 8px 12px;
+            background: var(--phone-topbar);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .mock-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mock-topbar b { font-size: 13.5px; display: block; line-height: 1.2; }
+        .mock-topbar small { font-size: 8.5px; color: var(--text-sub); display: block; }
+        .mock-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 2px 2px 2px 2px;
+        }
+
+        /* 屏 1：极简新拟态首页 */
+        .neu-card {
+            background: var(--phone-card);
+            border-radius: 14px;
+            box-shadow: -3px -3px 8px var(--neu-light), 3px 4px 10px var(--neu-dark);
+            padding: 10px 11px;
+            border: 1px solid var(--border-color);
+        }
+        .mock-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mock-banner b { font-size: 13px; display: block; }
+        .mock-banner small { font-size: 8.5px; color: var(--text-sub); }
+        .mock-banner .go { font-size: 10px; color: var(--accent-color); font-weight: 700; }
+        .mock-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .mock-tile {
+            min-height: 62px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .mock-tile b { font-size: 12px; line-height: 1.3; }
+        .mock-tile small { font-size: 8px; color: var(--text-sub); line-height: 1.35; margin-top: 2px; }
+
+        /* 屏 2：校园一卡通（严格还原真机） */
+        .card-notice {
+            background: rgba(59, 130, 246, 0.13);
+            border: 1px solid rgba(59, 130, 246, 0.20);
+            border-radius: 13px;
+            padding: 10px 11px;
+            font-size: 8.5px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+        .card-row {
+            background: var(--phone-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 11px 11px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+        .card-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .card-row b { font-size: 11px; display: block; line-height: 1.3; color: var(--text-main); }
+        .card-row small { font-size: 8px; color: var(--text-sub); display: block; line-height: 1.35; margin-top: 2px; }
+        .card-arrow { margin-left: auto; font-size: 12px; color: var(--text-sub); opacity: 0.7; }
+
+        /* 屏 1：经典风格首页（严格还原真机） */
+        .classic-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+        .classic-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .circle-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            background: var(--phone-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-main);
+        }
+        .classic-hero {
+            background: linear-gradient(135deg, #1d4ed8, #1e3a6e);
+            color: #fff;
+            border-radius: 15px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .classic-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .classic-hero-ico {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .classic-hero b { font-size: 12.5px; display: block; }
+        .classic-hero small { font-size: 8px; opacity: 0.85; }
+        .classic-hero-pill {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .classic-tile {
+            background: var(--phone-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 9px 10px;
+            min-height: 66px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .badge-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            margin-bottom: 4px;
+        }
+        .classic-tile b { font-size: 11.5px; display: block; line-height: 1.2; }
+        .classic-tile small { font-size: 8px; color: var(--text-sub); display: block; margin-top: 2px; }
+
+        /* 底部 3-Tab 导航栏 */
+        .mock-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 6px 10px 8px 10px;
+            background: var(--phone-topbar);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 9px;
+            color: var(--text-sub);
+            flex-shrink: 0;
+        }
+        .mock-nav div {
+            padding: 4px 0;
+            border-radius: 10px;
+            line-height: 1.25;
+        }
+        .mock-nav .active {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* 屏 3：二维课表 */
+        .tt-head { display: flex; justify-content: space-between; align-items: center; }
+        .tt-head .wk { font-size: 15.5px; font-weight: 800; }
+        .tt-pills { display: flex; gap: 4px; }
+        .tt-pill {
+            font-size: 8.5px;
+            padding: 3px 6px;
+            border-radius: 7px;
+            background: var(--phone-card);
+            color: var(--accent-color);
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+        .tt-seg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--elevated-bg);
+            border-radius: 10px;
+            padding: 3px;
+            font-size: 9.5px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .tt-seg .on { background: var(--accent-color); color: #fff; border-radius: 8px; padding: 3px 0; }
+        .tt-seg div { padding: 3px 0; }
+        .tt-days {
+            display: grid;
+            grid-template-columns: 24px repeat(5, 1fr);
+            gap: 3px;
+            font-size: 8px;
+            text-align: center;
+            color: var(--text-sub);
+        }
+        .tt-days .today { color: #fff; background: var(--accent-color); border-radius: 999px; font-weight: 700; }
+        .tt-grid {
+            display: grid;
+            grid-template-columns: 24px repeat(5, 1fr);
+            gap: 3px;
+            flex: 1;
+        }
+        .tt-time {
+            font-size: 7px;
+            color: var(--text-sub);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.2;
+        }
+        .tt-cell {
+            border-radius: 7px;
+            padding: 4px 3px 4px 4px;
+            font-size: 7px;
+            line-height: 1.25;
+            min-height: 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 2.5px solid transparent;
+        }
+        .tt-empty { background: var(--phone-card); opacity: 0.4; border: 1px dashed var(--border-color); }
+        .c-blue { background: rgba(59, 130, 246, 0.14); border-left-color: #3b82f6; color: #1d4ed8; }
+        .c-green { background: rgba(16, 185, 129, 0.14); border-left-color: #10b981; color: #047857; }
+        .c-amber { background: rgba(245, 158, 11, 0.15); border-left-color: #f59e0b; color: #b45309; }
+        .c-rose { background: rgba(244, 63, 94, 0.14); border-left-color: #f43f5e; color: #be123c; }
+        .c-purple { background: rgba(139, 92, 246, 0.14); border-left-color: #8b5cf6; color: #6d28d9; }
+        html.dark .c-blue { color: #93c5fd; }
+        html.dark .c-green { color: #6ee7b7; }
+        html.dark .c-amber { color: #fcd34d; }
+        html.dark .c-rose { color: #fda4af; }
+        html.dark .c-purple { color: #c4b5fd; }
+        .tt-cell strong { font-weight: 700; display: block; }
+        .tt-cell span { opacity: 0.85; font-size: 6.8px; }
+
+        /* 屏 4：快递取件（严格还原真机暖色卡片结构） */
+        .exp-notice {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 8.5px;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+        .exp-sec {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 2px 2px 0 2px;
+        }
+        .exp-sec b { font-size: 11px; }
+        .exp-sec span { font-size: 8px; color: var(--text-sub); }
+        .exp-card {
+            border-radius: 13px;
+            padding: 9px 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--border-color);
+        }
+        .exp-amber { background: rgba(245, 158, 11, 0.13); color: #b45309; }
+        .exp-red { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+        .exp-green { background: rgba(16, 185, 129, 0.13); color: #047857; }
+        html.dark .exp-amber { background: #292014; color: #fbbf24; }
+        html.dark .exp-red { background: #2b191b; color: #f87171; }
+        html.dark .exp-green { background: #142820; color: #6ee7b7; }
+        .exp-ico {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .exp-card b { font-size: 11px; display: block; line-height: 1.25; }
+        .exp-card small { font-size: 8px; opacity: 0.82; display: block; }
+        .exp-arrow { margin-left: auto; font-size: 12px; opacity: 0.65; }
+
+        /* 屏 5：校园网连接助手（严格还原真机） */
+        .net-status {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .net-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .net-status b { font-size: 12px; display: block; }
+        .net-status small { font-size: 8.5px; opacity: 0.9; }
+        .net-form {
+            background: var(--phone-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .net-input {
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 9px;
+            font-size: 9px;
+            color: var(--text-sub);
+            display: flex;
+            justify-content: space-between;
+        }
+        .net-btn {
+            background: #3b82f6;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .net-portal {
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .net-portal-title { font-size: 13px; font-weight: 800; color: #1e3a8a; }
+        .net-portal-box {
+            background: linear-gradient(180deg, #e0f2fe, #f0f9ff);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 8.5px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .net-logout {
+            display: inline-block;
+            background: #fbbf24;
+            color: #78350f;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 4px 20px;
+            border-radius: 6px;
+            margin: 0 auto;
+        }
+
+        /* 屏 6：个人中心 & 外观主题展开（严格还原真机） */
+        .prof-head {
+            text-align: center;
+            padding: 10px 0 6px 0;
+        }
+        .prof-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.16);
+            margin: 0 auto 6px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .prof-head b { font-size: 12px; display: block; }
+        .prof-head small { font-size: 8.5px; color: var(--text-sub); }
+        .prof-card {
+            background: var(--phone-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .prof-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .prof-row b { font-size: 11.5px; display: block; }
+        .prof-row small { font-size: 8px; color: var(--text-sub); display: block; }
+        .mock-switch {
+            width: 34px;
+            height: 18px;
+            border-radius: 999px;
+            background: #3b82f6;
+            padding: 2px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .mock-switch::after {
+            content: "";
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            background: #fff;
+        }
+
         /* 更新日志卡片 */
         .changelog-wrap {
-            max-width: 960px;
-            margin: 28px auto 20px auto;
+            max-width: 1000px;
+            margin: 34px auto 12px auto;
             padding: 0 20px;
         }
         .changelog-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 28px 30px;
+            padding: 26px 28px;
             box-shadow: var(--card-shadow);
         }
         .changelog-head {
@@ -208,10 +733,7 @@
             gap: 10px;
             margin-bottom: 14px;
         }
-        .changelog-head h2 {
-            font-size: 20px;
-            font-weight: 800;
-        }
+        .changelog-head h2 { font-size: 20px; font-weight: 800; }
         .changelog-list {
             list-style: none;
             display: grid;
@@ -220,10 +742,7 @@
             font-size: 14px;
             color: var(--text-sub);
         }
-        .changelog-list li {
-            position: relative;
-            padding-left: 16px;
-        }
+        .changelog-list li { position: relative; padding-left: 16px; }
         .changelog-list li::before {
             content: "•";
             position: absolute;
@@ -233,65 +752,43 @@
         }
 
         /* 功能特性卡片区 */
-        .section-title {
-            text-align: center;
-            font-size: 24px;
-            font-weight: 800;
-            margin: 56px auto 10px auto;
-        }
-        .section-sub {
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-sub);
-            margin-bottom: 30px;
-        }
         .features {
             max-width: 1100px;
-            margin: 0 auto 72px auto;
+            margin: 0 auto 64px auto;
             padding: 0 20px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
+            gap: 20px;
         }
         .feature-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 28px;
+            padding: 26px;
             box-shadow: var(--card-shadow);
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.24s ease, border-color 0.24s ease;
         }
         .feature-card:hover {
             transform: translateY(-4px);
             border-color: rgba(59, 130, 246, 0.45);
         }
-        .feature-card h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-        .feature-card p {
-            color: var(--text-sub);
-            font-size: 14px;
-        }
+        .feature-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--text-main); }
+        .feature-card p { color: var(--text-sub); font-size: 14px; }
 
-        /* 开源致谢板块 */
+        /* 开源致谢 & 页脚 */
         .credits-section {
             max-width: 640px;
-            margin: 0 auto 28px auto;
+            margin: 0 auto 26px auto;
             padding: 22px 20px;
             text-align: center;
             font-size: 14px;
             color: var(--text-sub);
             border-top: 1px dashed var(--border-color);
         }
-        .credits-section p {
-            margin: 6px 0;
-        }
-        /* 页脚 */
+        .credits-section p { margin: 6px 0; }
         footer {
             text-align: center;
-            padding: 28px 20px 36px 20px;
+            padding: 26px 20px 36px 20px;
             color: var(--text-sub);
             font-size: 13px;
             border-top: 1px solid var(--border-color);
@@ -303,11 +800,9 @@
             margin: 0 8px;
             cursor: pointer;
         }
-        footer a:hover {
-            color: var(--accent-color);
-        }
+        footer a:hover { color: var(--accent-color); }
 
-        /* 模态框通用样式 */
+        /* 模态框 */
         .modal {
             display: none;
             position: fixed;
@@ -339,27 +834,22 @@
             font-weight: bold;
             cursor: pointer;
         }
-        .close-btn:hover {
-            color: var(--accent-color);
-        }
-        .modal-content h2 {
-            margin-bottom: 14px;
-            font-size: 20px;
-        }
-        .modal-content h3 {
-            margin-top: 14px;
-            margin-bottom: 6px;
-            font-size: 15px;
-            color: var(--accent-color);
-        }
+        .close-btn:hover { color: var(--accent-color); }
+        .modal-content h2 { margin-bottom: 14px; font-size: 20px; }
+        .modal-content h3 { margin-top: 14px; margin-bottom: 6px; font-size: 15px; color: var(--accent-color); }
         .modal-content p, .modal-content ul {
             font-size: 14px;
             color: var(--text-sub);
             margin-bottom: 10px;
             text-align: left;
         }
-        .modal-content ul {
-            padding-left: 20px;
+        .modal-content ul { padding-left: 20px; }
+
+        @media (max-width: 960px) {
+            .showcase-grid {
+                grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+                justify-items: center;
+            }
         }
         @media (max-width: 600px) {
             .hero h1 { font-size: 32px; }
@@ -374,9 +864,10 @@
     <header>
         <div class="logo">
             马院汇 <span>(MASU Box)</span>
-            <span class="version-pill">v1.1.0</span>
+            <span class="version-pill">v1.1.1</span>
         </div>
         <div class="nav-links">
+            <a href="#preview">界面预览</a>
             <a href="#changelog">更新日志</a>
             <a href="#features">核心功能</a>
             <a href="https://github.com/henmoGT/MASU-Box" target="_blank">源码仓库</a>
@@ -386,45 +877,408 @@
         </div>
     </header>
 
-    <!-- 主介绍区 (首页) -->
+    <!-- 主介绍区 -->
     <section class="hero">
-        <div class="hero-badge">✨ v1.1.0 正式版发布 · 教务一键导课 &amp; 全新双风格动效</div>
+        <div class="hero-badge">✨ v1.1.1 现已发布 · 教务一键导课 · 易校园直达 · 双风格动效</div>
         <h1>马院汇 <span>(MASU Box)</span></h1>
-        <p>专为马鞍山学院校园生活打造的轻量化服务聚合应用，深度整合课表日程、教务一键导课、校园网认证、校园地图与日常刚需服务，带来原生丝滑的一站式体验。</p>
+        <p>专为马鞍山学院校园生活打造的轻量化服务聚合应用，深度整合二维课表、教务一键导课、易校园一卡通、校园网认证、校园地图与快递取件，纯本地零广告、源码透明。</p>
 
         <div class="btn-group">
             <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">蓝奏云高速下载 (Android)</a>
             <a href="https://github.com/henmoGT/MASU-Box/releases" target="_blank" class="github-btn">GitHub Releases</a>
         </div>
-        <div class="download-note">蓝奏云提取密码：<code>1234</code> · 仅支持 Android 8.0+</div>
+        <div class="download-note">蓝奏云提取密码：<code>1234</code> · 支持 Android 8.0+ · 点右上角可实时切换浅色 / 深色预览</div>
+    </section>
+
+    <!-- 6 屏真机还原预览画廊（单文件零外部图片依赖） -->
+    <section class="showcase-section" id="preview">
+        <h2 class="section-title" style="margin-top: 12px;">界面直观预览</h2>
+        <p class="section-sub">按真机界面 1:1 重绘的 6 大核心板块 · 点击右上角主题按钮可实时同步深浅色效果</p>
+
+        <div class="showcase-grid">
+            <!-- 屏 1：经典首页 -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-body">
+                            <div class="classic-head">
+                                <div class="classic-head-left">
+                                    <div class="circle-btn">≡</div>
+                                    <div class="mock-title" style="padding:0;">马院汇</div>
+                                </div>
+                                <div class="circle-btn">☀</div>
+                            </div>
+                            <div class="classic-hero">
+                                <div class="classic-hero-left">
+                                    <div class="classic-hero-ico">🎓</div>
+                                    <div>
+                                        <b>教务系统</b>
+                                        <small>成绩查询 · 个人课表 · 选课安排</small>
+                                    </div>
+                                </div>
+                                <span class="classic-hero-pill">进入 ›</span>
+                            </div>
+                            <div class="mock-grid-2">
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(16,185,129,0.16);color:#10b981;">💳</div>
+                                    <div><b>校园卡</b><small>卡充值 / 查余额</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(59,130,246,0.16);color:#3b82f6;">⊞</div>
+                                    <div><b>快捷扫码</b><small>微信 / 支付宝扫一扫</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(139,92,246,0.16);color:#8b5cf6;">📶</div>
+                                    <div><b>校园网</b><small>MASU 一键认证登录</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(14,165,233,0.16);color:#0ea5e9;">❖</div>
+                                    <div><b>校园应用</b><small>学习通 / 今日校园等</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(249,115,22,0.16);color:#f97316;">🚚</div>
+                                    <div><b>快递取件</b><small>菜鸟 / 淘宝 / 拼多多…</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(20,184,166,0.16);color:#14b8a6;">🗺</div>
+                                    <div><b>校园地图</b><small>实时定位导航</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(99,102,241,0.16);color:#6366f1;">🗓</div>
+                                    <div><b>课表日程</b><small>周课表与随手待办</small></div>
+                                </div>
+                                <div class="classic-tile">
+                                    <div class="badge-dot" style="background:rgba(245,158,11,0.16);color:#f59e0b;">🚲</div>
+                                    <div><b>小嘚出行</b><small>共享单车快捷开锁</small></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-nav">
+                            <div class="active">🏠<br>首页</div>
+                            <div>📅<br>课表日程</div>
+                            <div>👤<br>我的</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>经典风格首页</strong>
+                    <span>彩色图标徽章 · 右上角一键切换深浅</span>
+                </div>
+            </div>
+
+            <!-- 屏 2：校园一卡通（易校园直达） -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-topbar">
+                            <div class="mock-topbar-left">
+                                <span style="font-size:14px;">←</span>
+                                <div>
+                                    <b>校园一卡通</b>
+                                    <small>优先直达易校园 · 保留微信校付宝备用</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-body" style="gap:9px;padding-top:10px;">
+                            <div class="card-notice">
+                                推荐使用「易校园」App 直接刷付款码、充值、查余额与缴电费网费；若未安装易校园，也可使用下方微信校付宝备用链接。
+                            </div>
+                            <div class="card-row">
+                                <div class="card-ico" style="background:rgba(59,130,246,0.16);color:#3b82f6;">⊞</div>
+                                <div>
+                                    <b>一键打开易校园（推荐）</b>
+                                    <small>付款码、卡充值、余额明细、挂失与缴电费网费一站直达</small>
+                                </div>
+                                <span class="card-arrow">›</span>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-ico" style="background:rgba(16,185,129,0.16);color:#10b981;">💳</div>
+                                <div>
+                                    <b>一卡通主页 / 在线充值（微信备用）</b>
+                                    <small>自动复制官方校付宝链接并唤起微信粘贴打开</small>
+                                </div>
+                                <span class="card-arrow">›</span>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-ico" style="background:rgba(59,130,246,0.16);color:#3b82f6;">↻</div>
+                                <div>
+                                    <b>校园卡挂失与密码修改</b>
+                                    <small>如有遗失，建议前往一食堂 1 楼自助补卡机处办理</small>
+                                </div>
+                                <span class="card-arrow">›</span>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-ico" style="background:rgba(245,158,11,0.16);color:#f59e0b;">⚡</div>
+                                <div>
+                                    <b>电费网费等充值 / 查询</b>
+                                    <small>查看宿舍电费、校园网充值等配套服务</small>
+                                </div>
+                                <span class="card-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>校园一卡通</strong>
+                    <span>优先直达易校园 · 保留微信校付宝备用</span>
+                </div>
+            </div>
+
+            <!-- 屏 3：二维课表与教务一键导课 -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-body">
+                            <div class="tt-head">
+                                <div>
+                                    <div class="wk">第 15 周</div>
+                                    <div style="font-size:8px;color:var(--text-sub);">马院标准作息 · 默认隐藏非本周</div>
+                                </div>
+                                <div class="tt-pills">
+                                    <span class="tt-pill">导课</span>
+                                    <span class="tt-pill">5天</span>
+                                    <span class="tt-pill">⚙</span>
+                                </div>
+                            </div>
+                            <div class="tt-seg">
+                                <div class="on">课程表</div>
+                                <div>日程待办</div>
+                            </div>
+                            <div class="tt-days">
+                                <div>12月</div><div>一</div><div>二</div><div class="today">三</div><div>四</div><div>五</div>
+                            </div>
+                            <div class="tt-grid">
+                                <div class="tt-time"><b>1-2</b><span>08:20</span><span>09:55</span></div>
+                                <div class="tt-cell c-blue"><strong>高等数学A1</strong><span>@E513<br>徐济科</span></div>
+                                <div class="tt-cell c-green"><strong>线性代数</strong><span>@G304<br>杨恋波</span></div>
+                                <div class="tt-cell c-amber"><strong>大学英语1</strong><span>@E504<br>彭方圆</span></div>
+                                <div class="tt-cell tt-empty"></div>
+                                <div class="tt-cell c-purple"><strong>程序设计1</strong><span>@建工405<br>储岳中</span></div>
+
+                                <div class="tt-time"><b>3-4</b><span>10:15</span><span>11:50</span></div>
+                                <div class="tt-cell c-amber"><strong>大学英语1</strong><span>@E504<br>彭方圆</span></div>
+                                <div class="tt-cell c-blue"><strong>高等数学A1</strong><span>@E513<br>徐济科</span></div>
+                                <div class="tt-cell c-rose"><strong>体育1</strong><span>@排球场<br>吴晶鑫</span></div>
+                                <div class="tt-cell c-blue"><strong>高等数学A1</strong><span>@E411<br>徐济科</span></div>
+                                <div class="tt-cell c-purple"><strong>程序设计1</strong><span>@建工405<br>储岳中</span></div>
+
+                                <div class="tt-time"><b>5-6</b><span>13:50</span><span>15:25</span></div>
+                                <div class="tt-cell c-green"><strong>国家安全</strong><span>@校内实习<br>刘新</span></div>
+                                <div class="tt-cell c-amber"><strong>思想道德</strong><span>@G407<br>任诚意</span></div>
+                                <div class="tt-cell tt-empty"></div>
+                                <div class="tt-cell c-amber"><strong>思想道德</strong><span>@G409<br>任诚意</span></div>
+                                <div class="tt-cell tt-empty"></div>
+
+                                <div class="tt-time"><b>7-8</b><span>15:45</span><span>17:20</span></div>
+                                <div class="tt-cell c-green"><strong>国家安全</strong><span>@校内实习<br>刘新</span></div>
+                                <div class="tt-cell tt-empty"></div>
+                                <div class="tt-cell c-purple"><strong>人工智能</strong><span>@建工402<br>钟正扬</span></div>
+                                <div class="tt-cell tt-empty"></div>
+                                <div class="tt-cell tt-empty"></div>
+                            </div>
+                        </div>
+                        <div class="mock-nav">
+                            <div>🏠<br>首页</div>
+                            <div class="active">📅<br>课表日程</div>
+                            <div>👤<br>我的</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>二维课表 &amp; 教务导课</strong>
+                    <span>本地直拉不存密码 · 支持课表设置</span>
+                </div>
+            </div>
+
+            <!-- 屏 4：快递取件 -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-topbar">
+                            <div class="mock-topbar-left">
+                                <span style="font-size:14px;">←</span>
+                                <div>
+                                    <b>快递取件</b>
+                                    <small>身份码与取件码一键直达</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-body">
+                            <div class="exp-notice">身份码展示快人一步 · 若遇验证失败，请先清除对应快递软件后台后重试。</div>
+                            <div class="exp-sec"><b>取件身份码</b><span>出站扫码快捷展示</span></div>
+                            <div class="exp-card exp-amber">
+                                <div class="exp-ico">▦</div>
+                                <div><b>淘宝身份码</b><small>直达校园驿站，点底部第 3 项「身份码」</small></div>
+                                <span class="exp-arrow">›</span>
+                            </div>
+                            <div class="exp-card exp-red">
+                                <div class="exp-ico">▦</div>
+                                <div><b>拼多多身份码</b><small>打开拼多多身份码</small></div>
+                                <span class="exp-arrow">›</span>
+                            </div>
+                            <div class="exp-sec" style="margin-top:4px;"><b>平台待取包裹</b><span>出发前核对取件码</span></div>
+                            <div class="exp-card exp-green">
+                                <div class="exp-ico">📦</div>
+                                <div><b>菜鸟驿站</b><small>查看菜鸟包裹取件码</small></div>
+                                <span class="exp-arrow">›</span>
+                            </div>
+                            <div class="exp-card exp-amber">
+                                <div class="exp-ico">📦</div>
+                                <div><b>淘宝待取包裹</b><small>查看淘宝菜鸟驿站待取列表</small></div>
+                                <span class="exp-arrow">›</span>
+                            </div>
+                            <div class="exp-card exp-red">
+                                <div class="exp-ico">📦</div>
+                                <div><b>拼多多待取包裹</b><small>查看拼多多菜鸟包裹待取列表</small></div>
+                                <span class="exp-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>快递取件聚合</strong>
+                    <span>淘宝校园专属驿站 · 拼多多 / 菜鸟直达</span>
+                </div>
+            </div>
+
+            <!-- 屏 5：校园网连接助手 -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-topbar">
+                            <div class="mock-topbar-left">
+                                <span style="font-size:14px;">←</span>
+                                <div>
+                                    <b>校园网连接助手</b>
+                                    <small>MASU 认证与网关状态检测</small>
+                                </div>
+                            </div>
+                            <div style="font-size:12px;display:flex;gap:8px;"><span>⚙</span><span>↻</span></div>
+                        </div>
+                        <div class="mock-body">
+                            <div class="net-status">
+                                <div class="net-dot"></div>
+                                <div>
+                                    <b>校园网已连接 (MASU)</b>
+                                    <small>认证成功，可畅享高速网络</small>
+                                </div>
+                            </div>
+                            <div class="net-form">
+                                <div class="net-input"><span>学号</span><span>2026******</span></div>
+                                <div class="net-input"><span>密码</span><span>••••••••</span></div>
+                                <div class="net-btn">⚡ 一键连接并认证登录</div>
+                            </div>
+                            <div class="net-portal">
+                                <div class="net-portal-title">马鞍山学院</div>
+                                <div style="font-size:8px;color:#64748b;margin-top:-4px;">Ma'anshan University</div>
+                                <div class="net-portal-box">
+                                    已使用时间：13704 Min<br>
+                                    已使用流量：62569 MB<br>
+                                    账户余额：RMB 30
+                                </div>
+                                <div class="net-logout">注 销</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>校园网连接助手</strong>
+                    <span>一键认证登录 · 实时网关与流量状态</span>
+                </div>
+            </div>
+
+            <!-- 屏 6：个人中心与主题展开 -->
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="mock-body">
+                            <div class="prof-head">
+                                <div class="prof-avatar">🎄</div>
+                                <b>MASU_DEV_B235637E</b>
+                                <small>本地设备 ID · 点击头像支持框选裁剪</small>
+                            </div>
+                            <div class="prof-card">
+                                <div class="prof-row">
+                                    <div><b>外观主题</b><small>深色模式 · 极简风格（点击展开）</small></div>
+                                    <span style="font-size:11px;color:var(--text-sub);">⌄</span>
+                                </div>
+                                <div style="border-top:1px solid var(--border-color);padding-top:8px;" class="prof-row">
+                                    <div><b>深色模式</b><small>已开启深色护眼配色</small></div>
+                                    <div class="mock-switch"></div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:5px;">
+                                    <b style="font-size:11px;">界面风格</b>
+                                    <div class="tt-seg">
+                                        <div class="on">极简</div>
+                                        <div>经典</div>
+                                    </div>
+                                    <small style="font-size:8px;color:var(--text-sub);">原版新拟态留白，纯粹顺滑</small>
+                                </div>
+                            </div>
+                            <div class="prof-card" style="padding:10px 12px;">
+                                <div class="prof-row">
+                                    <div><b>常见问题与帮助</b><small>查看使用答疑与说明</small></div>
+                                    <span style="font-size:11px;color:var(--text-sub);">›</span>
+                                </div>
+                            </div>
+                            <div class="prof-card" style="padding:10px 12px;">
+                                <div class="prof-row">
+                                    <div><b>App 版本</b><small>当前版本 v1.1.1</small></div>
+                                    <span style="font-size:11px;color:var(--text-sub);">›</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-nav">
+                            <div>🏠<br>首页</div>
+                            <div>📅<br>课表日程</div>
+                            <div class="active">👤<br>我的</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-caption">
+                    <strong>个人中心 &amp; 主题切换</strong>
+                    <span>极简 / 经典双风格 · 头像圆形框选裁剪</span>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- 最新版本更新日志 -->
     <section class="changelog-wrap" id="changelog">
         <div class="changelog-card">
             <div class="changelog-head">
-                <h2>📢 v1.1.0 正式版核心升级</h2>
-                <span class="version-pill">2026-12 · 推荐更新</span>
+                <h2>📢 v1.1.1 核心升级亮点</h2>
+                <span class="version-pill">2026-12 · 最新版</span>
             </div>
             <ul class="changelog-list">
-                <li><strong>课表日程合二为一</strong>：新增底部独立「课表日程」板块，集成系统级二维课程表与日程待办</li>
+                <li><strong>课表日程合二为一</strong>：新增底部独立「课表日程」板块，集成马院二维课程表与日程待办</li>
                 <li><strong>马院教务一键导课</strong>：内置浏览器直登，自动识别当前周与马院作息时间，并支持 CSV/JSON 导入导出</li>
                 <li><strong>全新课表设置</strong>：默认隐藏非本周课程，支持自由切换显示非本周、显示周末与自定义作息时间</li>
-                <li><strong>自由拖动排序</strong>：首页入口、日程与待办清单均支持长按 1.5 秒直接拖动排序，首页新增教务入口</li>
-                <li><strong>极简 / 经典双风格</strong>：还原浅色新拟态质感，新增经典徽章风格与 8 种交互动效，经典模式右上可快捷切深浅</li>
-                <li><strong>头像框选裁剪</strong>：个人中心上传自定义头像支持圆形框选、单指拖动与双指缩放裁剪</li>
+                <li><strong>校园卡接入易校园</strong>：新增「一键打开易校园」入口，付款码/充值/电费直达，保留微信校付宝备用</li>
+                <li><strong>0.8 秒轻快拖动排序</strong>：首页入口、日程与待办清单均支持长按 0.8 秒直接拖动排序</li>
+                <li><strong>双风格与细节打磨</strong>：极简新拟态 / 经典双风格 + 8 种交互动效、头像圆形框选裁剪、修复淘宝校园身份码验证</li>
             </ul>
         </div>
     </section>
 
     <!-- 功能亮点展示 -->
     <h2 class="section-title" id="features">核心功能一览</h2>
-    <p class="section-sub">纯本地轻量化架构 · 零广告 · 开源透明</p>
+    <p class="section-sub">纯本地轻量化架构 · 零广告 · 源码透明</p>
 
     <section class="features">
         <div class="feature-card">
             <h3>📅 二维课表与教务一键导课</h3>
             <p><strong>本地直拉不存密码</strong>：登录统一身份认证后一键同步全学期课程、教室、教师与当前教学周，对齐马院作息，支持隐藏非本周课程与自定义时间。</p>
+        </div>
+        <div class="feature-card">
+            <h3>💳 易校园一卡通直达</h3>
+            <p><strong>告别微信反复限制</strong>：优先一键唤起易校园 App 使用付款码、卡充值、明细与水电缴费，同时保留微信校付宝官方链接备用。</p>
         </div>
         <div class="feature-card">
             <h3>🌐 校园网一键通</h3>
@@ -435,22 +1289,18 @@
             <p><strong>多点多维度坐标映射</strong>：基于 Leaflet.js 深度定制的校园专属地图，精准适配真实地理坐标与画布像素，实现轻量丝滑导览。</p>
         </div>
         <div class="feature-card">
-            <h3>🚀 首页聚合与长按排版</h3>
-            <p><strong>高频入口自由定义</strong>：整合教务系统、快递取件、校园地图、快捷扫码、校园应用与校园卡；长按 1.5 秒即可拖动定制专属顺序。</p>
-        </div>
-        <div class="feature-card">
-            <h3>📦 快捷取件身份码</h3>
-            <p><strong>多平台一键出示</strong>：聚合菜鸟、淘宝、拼多多等主流快递取件码入口，免去反复切换 App 的烦恼，取件高效便捷。</p>
+            <h3>📦 校园快递取件聚合</h3>
+            <p><strong>专属驿站一键直达</strong>：聚合淘宝校园专属驿站、拼多多与菜鸟身份码及待取包裹列表，避免旧版验证失败，取件高效便捷。</p>
         </div>
         <div class="feature-card">
             <h3>🎨 双风格 UI 与 8 种动效</h3>
-            <p><strong>Jetpack Compose 原生质感</strong>：提供极简新拟态与经典双风格、深浅主题切换、头像圆形框选裁剪以及磁吸/液态导航等 8 种细腻动效。</p>
+            <p><strong>Jetpack Compose 原生质感</strong>：提供极简新拟态与经典双风格、深浅主题切换、头像圆形框选裁剪以及 0.8 秒长按自由拖动排版。</p>
         </div>
     </section>
 
     <!-- 底部下载锚点区域 -->
     <div style="text-align: center; padding: 0 20px 44px 20px;">
-        <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">立即下载马院汇 v1.1.0 (蓝奏云)</a>
+        <a href="https://henmo.lanzout.com/b00l33ogkj" target="_blank" class="download-btn">立即下载马院汇 v1.1.1 (蓝奏云 · 密码 1234)</a>
     </div>
 
     <!-- 开发者与致谢 -->
